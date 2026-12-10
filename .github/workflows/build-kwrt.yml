@@ -64,7 +64,9 @@ jobs:
           cp profiles.json "$GITHUB_WORKSPACE/firmware/"
           find . -maxdepth 1 -type f -name "*-$PROFILE.manifest" -exec cp -t "$GITHUB_WORKSPACE/firmware" {} +
           cd "$GITHUB_WORKSPACE/firmware"
-          cp "$GITHUB_WORKSPACE"/diagnostics/imagebuilder-{url.txt,sha256} .
+          cp "$GITHUB_WORKSPACE"/diagnostics/imagebuilder-url.txt . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/diagnostics/imagebuilder.sha256 . 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/diagnostics/imagebuilder-sha256 . 2>/dev/null || true
           sha256sum -- * | tee SHA256SUMS
           sha256sum -c SHA256SUMS
           ls -lh
